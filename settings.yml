@@ -47,3 +47,6 @@ max_height: 1080
 
 # Keep this false unless the videos are made for children.
 made_for_kids: false
+
+# Remove chat commands like !socials !discord from the Twitch title. true or false
+remove_chat_commands: true

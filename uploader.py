@@ -202,12 +202,23 @@ def clean(text, limit):
     return text
 
 
+def tidy_title(title):
+    """Drop chat commands like !socials and leftover separators: 'Art | !discord !dono' -> 'Art'."""
+    t = re.sub(r"(?<!\S)![A-Za-z0-9_]+", "", title)
+    t = re.sub(r"\s{2,}", " ", t)
+    # remove separators left empty, e.g. 'Art |  | date' or trailing ' |'
+    for _ in range(3):
+        t = re.sub(r"\s*([|•·\-–—/])\s*(?=[|•·\-–—/]|$)", "", t).strip()
+        t = re.sub(r"^\s*[|•·\-–—/]\s*", "", t)
+    return t.strip() or title.strip()
+
+
 def build_metadata(info, settings, privacy):
     tz = ZoneInfo(settings["timezone"])
     when = dt.datetime.fromtimestamp(info.get("timestamp") or time.time(), tz)
     secs = int(info.get("duration") or 0)
     values = {
-        "title": clean(info.get("title") or "Stream", 400),
+        "title": clean(tidy_title(info.get("title") or "Stream") if settings.get("remove_chat_commands", True) else (info.get("title") or "Stream"), 400),
         "date": when.strftime(settings["date_format"]),
         "channel": settings["twitch_channel"],
         "twitch_url": info.get("webpage_url") or "",
