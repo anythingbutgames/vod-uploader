@@ -1,0 +1,68 @@
+name: Upload VODs to YouTube
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours
+  workflow_dispatch:
+    inputs:
+      test_video:
+        description: "Test: paste one Twitch video link to upload it as Private (leave empty for a normal run)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vod-uploader
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install --upgrade -r requirements.txt
+
+      - name: Look for new streams
+        id: check
+        if: ${{ !inputs.test_video }}
+        run: python uploader.py check
+
+      - name: Make disk space for big videos
+        if: ${{ steps.check.outputs.work == 'yes' || inputs.test_video }}
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: Test upload
+        if: ${{ inputs.test_video }}
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          TEST_VIDEO: ${{ inputs.test_video }}
+        run: python uploader.py test "$TEST_VIDEO"
+
+      - name: Upload the next stream
+        if: ${{ steps.check.outputs.work == 'yes' }}
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python uploader.py run
+
+      - name: Remember what was uploaded
+        if: ${{ always() && steps.check.outputs.work == 'yes' }}
+        run: |
+          git config user.name "vod-uploader"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uploaded.json
+          git diff --cached --quiet || (git commit -m "Update uploaded.json" && git push)

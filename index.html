@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrubbyTinkytoot VOD Uploader</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>GrubbyTinkytoot VOD Uploader</h1>
+<p>This is a private, single-channel tool run by the GrubbyTinkytoot stream team. After each of the creator's own Twitch live streams, it uploads the recording of that stream to the creator's own YouTube channel. It is not offered to the public, and no one else can sign up for or use it.</p>
+<p>Source code: <a href="https://github.com/anythingbutgames/vod-uploader">github.com/anythingbutgames/vod-uploader</a></p>
+
+<h2 id="privacy">Privacy policy</h2>
+<p>The tool uses one Google permission: <code>youtube.upload</code>, which lets it upload videos to the one YouTube channel that authorized it. It does not read, collect, store or share any other YouTube or Google account data, and it has no access to viewers' data.</p>
+<p>It stores only a sign-in token for that channel, kept as an encrypted GitHub Actions secret, and a list of which public Twitch stream IDs have already been uploaded. Video files are downloaded temporarily to process the upload and deleted when the run ends. No data is sold or shared with anyone.</p>
+<p>The channel owner can revoke access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. This tool's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. YouTube API Services are used under the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2 id="terms">Terms of service</h2>
+<p>This tool is for the GrubbyTinkytoot channel's own use only. It uploads only content the creator made and owns, to the creator's own channel. By using it, the channel owner agrees to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. It is provided as is, with no warranty.</p>
+
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/anythingbutgames/vod-uploader/issues">github.com/anythingbutgames/vod-uploader/issues</a>.</p>
+</body>
+</html>

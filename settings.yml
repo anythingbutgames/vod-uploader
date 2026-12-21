@@ -1,0 +1,49 @@
+# Settings for the VOD uploader. Edit on GitHub with the pencil icon, then "Commit changes".
+
+# Her Twitch username (lowercase).
+twitch_channel: grubbytinkytoot
+
+# Automatic uploads are OFF while this is empty.
+# Once Google approves the audit, put today's date here, like: 2027-01-31
+# Only streams from that day onward get uploaded, so nothing you already uploaded by hand gets doubled.
+start_date: ""
+
+# public, unlisted, or private
+privacy: public
+
+# Time zone used for {date} and start_date.
+timezone: America/New_York
+
+# YouTube title. You can use:
+#   {title}  the Twitch stream title
+#   {date}   the stream date, like December 16, 2026
+#   {length} how long the stream was, like 3h 42m
+# YouTube cuts titles at 100 characters.
+title_template: "{title} | {date}"
+
+# YouTube description. Same words as above, plus:
+#   {twitch_url}  link to the stream on Twitch
+#   {chapters}    timestamps if she switched categories during the stream (blank otherwise)
+description_template: |
+  {title}
+  Streamed live on Twitch on {date}.
+
+  Catch her live: https://www.twitch.tv/grubbytinkytoot
+
+  {chapters}
+
+# Tags (optional). One per line with a dash in front.
+tags:
+  - rock painting
+  - painted rocks
+  - paint pens
+  - art stream
+
+# YouTube category number. 26 = Howto & Style, 24 = Entertainment, 22 = People & Blogs
+category_id: 26
+
+# Highest video quality to download: 1080, 720 or 480.
+max_height: 1080
+
+# Keep this false unless the videos are made for children.
+made_for_kids: false
